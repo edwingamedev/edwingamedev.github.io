@@ -4,9 +4,18 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Section from "../../components/ui/Section.astro";
 import ProjectCartridge from "../../components/projects/ProjectCartridge.astro";
 
-const projects = (await getCollection("projects")).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title)
+import projectOrder from "../../data/project-order.yml";
+
+const order = new Map(
+  (projectOrder as unknown as string[]).map((id, index) => [id, index])
 );
+
+const projects = (await getCollection("projects")).sort((a, b) => {
+  const orderA = order.get(a.id) ?? Infinity;
+  const orderB = order.get(b.id) ?? Infinity;
+
+  return orderA - orderB || a.data.title.localeCompare(b.data.title);
+});
 ---
 
 <BaseLayout
