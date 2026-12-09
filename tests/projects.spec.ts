@@ -1,4 +1,3 @@
-
 import { test, expect } from "@playwright/test";
 
 const viewports = {
@@ -26,9 +25,7 @@ test("project grid has the correct responsive columns", async ({ page }, testInf
   const isMobile = testInfo.project.name === "mobile";
 
   const columns = await grid.evaluate((element) => {
-    return getComputedStyle(element).gridTemplateColumns
-      .split(" ")
-      .filter(Boolean).length;
+    return getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length;
   });
 
   expect(columns).toBe(isMobile ? 1 : 4);
