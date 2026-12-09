@@ -1,25 +1,41 @@
+
 import { test, expect } from "@playwright/test";
 
-test("projects page has the correct vertical spacing", async ({ page }, testInfo) => {
+const viewports = {
+  desktop: { width: 1920, height: 1080 },
+  mobile: { width: 390, height: 844 },
+};
+
+test.beforeEach(async ({ page }, testInfo) => {
+  const isMobile = testInfo.project.name === "mobile";
+
+  await page.setViewportSize(isMobile ? viewports.mobile : viewports.desktop);
   await page.goto("/projects/");
+});
 
+test("projects page has the correct vertical spacing", async ({ page }, testInfo) => {
   const layout = page.locator(".projects-layout");
-  const expectedGap = testInfo.project.name === "mobile" ? "32px" : "40px";
+  const isMobile = testInfo.project.name === "mobile";
 
-  await expect(layout).toHaveCSS("row-gap", expectedGap);
+  await expect(layout).toHaveCSS("row-gap", isMobile ? "32px" : "40px");
   await expect(layout).toHaveCSS("flex-direction", "column");
 });
 
-test("project grid is responsive and centered", async ({ page }, testInfo) => {
-  await page.goto("/projects/");
-
+test("project grid has the correct responsive columns", async ({ page }, testInfo) => {
   const grid = page.locator(".projects-grid");
+  const isMobile = testInfo.project.name === "mobile";
 
-  const columns = await grid.evaluate(
-    (element) => getComputedStyle(element).gridTemplateColumns.split(" ").length
-  );
+  const columns = await grid.evaluate((element) => {
+    return getComputedStyle(element).gridTemplateColumns
+      .split(" ")
+      .filter(Boolean).length;
+  });
 
-  expect(columns).toBe(testInfo.project.name === "mobile" ? 1 : 3);
+  expect(columns).toBe(isMobile ? 1 : 4);
+});
+
+test("project grid is horizontally centered", async ({ page }) => {
+  const grid = page.locator(".projects-grid");
 
   const gridBox = await grid.boundingBox();
   const viewport = page.viewportSize();
@@ -31,4 +47,15 @@ test("project grid is responsive and centered", async ({ page }, testInfo) => {
   const viewportCenter = viewport!.width / 2;
 
   expect(Math.abs(gridCenter - viewportCenter)).toBeLessThan(2);
+});
+
+test("all project cards are displayed", async ({ page }) => {
+  const grid = page.locator(".projects-grid");
+  const cards = grid.locator("a[href^='/projects/']");
+
+  expect(await cards.count()).toBeGreaterThan(0);
+
+  for (const card of await cards.all()) {
+    await expect(card).toBeVisible();
+  }
 });

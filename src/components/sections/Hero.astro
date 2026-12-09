@@ -143,29 +143,29 @@ const resumeUrl = contacts.find((contact) => contact.icon === "resume")?.href;
   }
 
   .hero-resume {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--color-muted);
-  font-size: var(--text-label);
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 180ms ease;
-}
-
-.hero-resume:hover {
-  color: var(--color-accent);
-}
-
-.hero-resume:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-resume {
-    transition: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-muted);
+    font-size: var(--text-label);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 180ms ease;
   }
-}
+
+  .hero-resume:hover {
+    color: var(--color-accent);
+  }
+
+  .hero-resume:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-resume {
+      transition: none;
+    }
+  }
 </style>
