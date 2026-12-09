@@ -6,9 +6,7 @@ import ProjectCartridge from "../../components/projects/ProjectCartridge.astro";
 
 import projectOrder from "../../data/project-order.yml";
 
-const order = new Map(
-  (projectOrder as unknown as string[]).map((id, index) => [id, index])
-);
+const order = new Map((projectOrder as unknown as string[]).map((id, index) => [id, index]));
 
 const projects = (await getCollection("projects")).sort((a, b) => {
   const orderA = order.get(a.id) ?? Infinity;
@@ -56,7 +54,7 @@ const projects = (await getCollection("projects")).sort((a, b) => {
     justify-content: center;
     gap: 28px;
     width: 100%;
-    max-width: 896px;
+    max-width: 1512px;
     margin-inline: auto;
   }
 
